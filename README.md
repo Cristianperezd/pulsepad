@@ -1,0 +1,85 @@
+# Pulsepad
+
+Turn a spare phone into a live PC monitor and a row of touch controls. Run one Node.js process on your computer and scan a QR code. The phone only needs a browser.
+
+![Pulsepad showing CPU, GPU, memory, network traffic and three Windows actions](docs/live.gif)
+
+[Landscape screenshot](docs/landscape.png) · [Portrait screenshot](docs/portrait.png) · [MIT license](LICENSE)
+
+## Two-minute setup
+
+Use Node.js 24 or newer, Git and a trusted home network. Start from a regular desktop session with no administrator privileges.
+
+```sh
+git clone https://github.com/Cristianperezd/pulsepad.git
+cd pulsepad
+npm ci
+npm run lan
+```
+
+1. On the **PC**, open [the pairing page](http://127.0.0.1:8787/pair).
+2. Connect your phone to the same network and scan the QR code. Keep the terminal running.
+3. Tap the top-right button for fullscreen. Rotate the phone to switch layouts. Set the screen timeout on the phone or use a kiosk browser to keep it awake.
+
+For a **PC-only preview**, run `npm start` instead and choose **Open on this PC** on the pairing page. Stop either server with Ctrl+C. Every restart generates a fresh token, so scan again.
+
+Windows 11 is the primary target. The initial phone target is an OPPO CPH2065 running Android 12. The layout has been tested in desktop Chromium at phone sizes. Physical device testing is pending. Linux and macOS have experimental support with three URL buttons by default.
+
+## What the numbers mean
+
+- CPU and memory update about once per second while a client is connected. Memory shows used and total GiB.
+- Network shows combined receive speed across interfaces, with upload underneath. The chart follows downloads. Virtual adapters can cause double counting.
+- GPU load and temperature refresh about every two seconds, CPU temperature every five. A dash means the reading is unavailable or warming up.
+- Disk shows space used on the system volume, refreshed every 30 seconds. Each graph keeps up to 60 samples in the browser.
+
+On Windows, if CPU temperature or GPU readings are missing, you can optionally enable the web server in LibreHardwareMonitor. Keep that server accessible only from the PC. Verify that `http://127.0.0.1:8085/data.json` returns sensors in Celsius, then launch from PowerShell.
+
+```powershell
+$env:PULSEPAD_LHM = "1"
+npm run lan
+```
+
+Set `PULSEPAD_LHM_PORT` for another local port. If the hardware monitor stops responding, Pulsepad falls back to systeminformation.
+
+## Customize the buttons
+
+Copy [actions.example.json](actions.example.json) to `actions.json`, edit the copy on the PC and restart. Git ignores the copy. Use 1–12 entries with unique lowercase IDs. Three buttons fit on a small landscape screen. More rows may require scrolling.
+
+```json
+[
+  { "id": "music", "label": "Next track", "icon": "play", "type": "media", "key": "next" },
+  { "id": "editor", "label": "Editor", "icon": "link", "type": "app", "program": "notepad.exe" },
+  { "id": "lock", "label": "Lock PC", "icon": "link", "type": "command", "program": "rundll32.exe", "args": ["user32.dll,LockWorkStation"], "confirm": true }
+]
+```
+
+| Type | Settings |
+| --- | --- |
+| media | Windows media key in `key`. Choose `playPause`, `mute`, `volumeUp`, `volumeDown`, `previous` or `next`. |
+| shortcut | Windows WScript SendKeys string in `keys`, such as `^s` for Ctrl+S. Targets the foreground window. |
+| app | Executable path in `program` and optional string array in `args`. Reports success on launch. |
+| command | Same fields as app. Waits for the process to finish. For a script, supply its interpreter as the program and the script path as an argument. |
+| url | HTTP or HTTPS address in `url`. Opens on the PC. |
+
+Icons include `play`, `sound`, `calc`, `link`, `cpu`, `gpu`, `ram` and `down`. Optional `confirm: true` adds a browser prompt against accidental taps. This is a convenience, not an authorization check.
+
+## Network and security
+
+**Use only on a trusted LAN.** HTTP and WebSocket traffic is unencrypted. Anyone who intercepts the token or controls a paired phone can trigger every configured action. Avoid sensitive actions, secrets, elevated privileges, public Wi-Fi, port forwarding and public tunnels.
+
+- The QR page and image are loopback-only. The browser removes the token from the URL fragment and stores it in local storage. Restart the server to revoke all clients.
+- LAN mode binds to one private IPv4 address and loopback. Peers must be on the selected subnet. The server checks Host and Origin, authenticates the socket, and accepts only a configured action ID. Commands and arguments stay on the PC.
+- If the QR points to a VPN or virtual adapter, set `$env:PULSEPAD_IP` to the PC's home-network IPv4 address in PowerShell before starting. Set `PORT` to change 8787.
+- If the phone cannot connect, check guest Wi-Fi isolation and the Windows firewall. Only allow the chosen TCP port from your trusted subnet. Leave the firewall enabled.
+- Fullscreen requires a tap. Plain LAN HTTP does not provide a secure context for browser wake locks or offline service workers.
+
+## Development
+
+```sh
+npm run check
+npm test
+```
+
+With a server running on the default port, run `node tests/panel.mjs` for the touch layout and fullscreen smoke test. It uses installed Microsoft Edge by default. Set `BROWSER_CHANNEL=chrome` for Google Chrome. The test does not trigger desktop actions.
+
+Contributions are welcome. Include the OS, browser, phone viewport and missing sensor names when reporting issues. Keep QR codes, pairing links and private action files out of reports. Use Conventional Commits such as `feat(panel): add a clock`.

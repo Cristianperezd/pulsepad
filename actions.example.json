@@ -1,0 +1,24 @@
+[
+  {
+    "id": "play",
+    "label": "Play / pause",
+    "icon": "play",
+    "type": "media",
+    "key": "playPause"
+  },
+  {
+    "id": "mute",
+    "label": "Mute",
+    "icon": "sound",
+    "type": "media",
+    "key": "mute"
+  },
+  {
+    "id": "calculator",
+    "label": "Calculator",
+    "icon": "calc",
+    "type": "app",
+    "program": "calc.exe",
+    "args": []
+  }
+]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>Pulsepad</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main id="intro" class="pair">
+      <h1>Pulsepad</h1>
+      <p id="message">Scan the QR code from the pairing page on your PC.</p>
+    </main>
+    <main id="board" hidden>
+      <header>
+        <svg viewBox="0 0 34 32" class="brand" aria-hidden="true">
+          <path d="M2 17h7l5-13 6 24 5-15 3 4h4" /></svg
+        ><strong>Pulsepad</strong
+        ><span id="state" role="status">Connecting</span><time></time
+        ><button id="full" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+          </svg>
+        </button>
+      </header>
+      <section id="cards" aria-label="Hardware"></section>
+      <div class="drive">
+        <span>Disk</span
+        ><meter min="0" max="100" aria-label="Disk usage"></meter
+        ><span id="disk">—</span><small>Last 60 samples</small>
+      </div>
+      <section id="actions" aria-label="Actions"></section>
+      <output hidden></output>
+    </main>
+  </body>
+</html>
