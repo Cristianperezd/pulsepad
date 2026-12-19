@@ -5,3 +5,6 @@ actions.json
 test-results/
 playwright-report/
 .DS_Store
+sensors/bin/
+sensors/obj/
+HAWK.sys

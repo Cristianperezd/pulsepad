@@ -30,9 +30,7 @@ export interface Metrics {
 
 /** Minimal subset of the systeminformation API used here (eases testing). */
 export interface SiLike {
-  networkStats(
-    iface?: string,
-  ): Promise<
+  networkStats(iface?: string): Promise<
     Array<{
       iface?: string;
       rx_bytes?: number;
@@ -72,6 +70,7 @@ export interface CpuTimes {
 }
 
 export interface SamplerOptions {
+  native?: () => LhmReadings | undefined;
   /** systeminformation implementation; lazily imported when omitted. */
   si?: SiLike | (() => Promise<SiLike>);
   /** CPU time source; defaults to os.cpus(). */
@@ -314,6 +313,7 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
 
   // ---- Slow, cached metrics ----
   const cache: Metrics = { ...NULL_METRICS };
+  let native: LhmReadings | undefined;
   const lhm: LhmReadings = { cpuTemp: null, gpuTemp: null, gpu: null };
   const lastRun: Partial<Record<SlowKey, number>> = {};
   const inflight: Partial<Record<SlowKey, Promise<void>>> = {};
@@ -350,6 +350,7 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
       prevNet = { rx, tx, t };
     },
     gpu: async () => {
+      if (native?.gpu != null && native.gpuTemp != null) return;
       const si = await getSi();
       if (!si) return;
       const g = await si.graphics();
@@ -361,6 +362,7 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
       cache.gpuTemp = celsius(withTemp?.temperatureGpu);
     },
     temp: async () => {
+      if (native?.cpuTemp != null) return;
       const si = await getSi();
       if (!si) return;
       const t = await si.cpuTemperature();
@@ -431,6 +433,7 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
 
   return {
     async sample(): Promise<Metrics> {
+      native = opts.native?.();
       const t = now();
       const pending: Promise<void>[] = [];
       for (const key of Object.keys(intervals) as SlowKey[]) {
@@ -478,9 +481,9 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
         ramTotal: ramTotal && ramTotal > 0 ? ramTotal : null,
         down: cache.down,
         up: cache.up,
-        gpu: lhm.gpu ?? cache.gpu,
-        cpuTemp: lhm.cpuTemp ?? cache.cpuTemp,
-        gpuTemp: lhm.gpuTemp ?? cache.gpuTemp,
+        gpu: native?.gpu ?? lhm.gpu ?? cache.gpu,
+        cpuTemp: native?.cpuTemp ?? lhm.cpuTemp ?? cache.cpuTemp,
+        gpuTemp: native?.gpuTemp ?? lhm.gpuTemp ?? cache.gpuTemp,
         disk: cache.disk,
       };
     },

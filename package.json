@@ -6,12 +6,15 @@
     "test": "tsx --test tests/*.test.ts",
     "start": "tsx src/server.ts",
     "lan": "tsx src/server.ts --lan",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "postinstall": "node sensors/setup.mjs",
+    "sensors:setup": "node sensors/setup.mjs --strict"
   },
   "author": "Cristianperezd",
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "fflate": "^0.8.4",
     "qrcode": "^1.5.4",
     "systeminformation": "^6.0.5",
     "ws": "^8.23.4"

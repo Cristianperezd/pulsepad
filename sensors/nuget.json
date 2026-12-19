@@ -1,0 +1,104 @@
+[
+  {
+    "name": "blacksharp.core",
+    "version": "1.3.3",
+    "file": "lib/net472/BlackSharp.Core.dll",
+    "sha256": "fa8ba6c2f7127b581c3e9cd792406e3cbed6aa7c850cd2763fca1566ca9e651b"
+  },
+  {
+    "name": "blacksharp.driver",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Driver.dll",
+    "sha256": "e495e19cf5f0f6b7dc757d113d0907c9b4fab5a9c13d412f28cb61766683cc96"
+  },
+  {
+    "name": "blacksharp.hardware.abstractions",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Hardware.Abstractions.dll",
+    "sha256": "05eb8da764f9600210534b33f54dbc281eae4d97475ace98d34587543d4eb6b7"
+  },
+  {
+    "name": "blacksharp.hardware.chipset",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Hardware.Chipset.dll",
+    "sha256": "29e347e0975aed9bd6bb8cc2c3c3d2b461dd48d3c3b45502b588853cf72ffe43"
+  },
+  {
+    "name": "blacksharp.hardware.localization",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Hardware.Localization.dll",
+    "sha256": "2806ff562e0f36f4931997e4adee0b492b37d0f021259b52a3988b8408ffeb8f"
+  },
+  {
+    "name": "blacksharp.hardware.memory",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Hardware.Memory.dll",
+    "sha256": "30d15b9f1bd8e6f93e1c6058951c4ebe4f27c0c249da052d8f93d2903a0a297f"
+  },
+  {
+    "name": "blacksharp.hardware.storage",
+    "version": "1.0.0",
+    "file": "lib/net472/BlackSharp.Hardware.Storage.dll",
+    "sha256": "4f18729862bc2cbd156cea48efe6e6a55bb8c4dae16b90e2de5a58a43a4c79ee"
+  },
+  {
+    "name": "hidsharp",
+    "version": "2.6.4",
+    "file": "lib/net35/HidSharp.dll",
+    "sha256": "cf55d4b4d7b42dc1d8496b7b592ba00d1ecd48a70bc07bd8dabd3e9976d108e7"
+  },
+  {
+    "name": "librehardwaremonitorlib",
+    "version": "0.9.7-pre795",
+    "file": "runtimes/win-x64/lib/net472/LibreHardwareMonitorLib.dll",
+    "sha256": "12b90c067a7c49fd2307f3b64f111b11b276f9cc1c13d0c3ff40907a64755492"
+  },
+  {
+    "name": "system.buffers",
+    "version": "4.6.1",
+    "file": "lib/net462/System.Buffers.dll",
+    "sha256": "b00451e91d016fbec091ad1e361f3a7015e1d91d4047f7e48a74455b2a673d79"
+  },
+  {
+    "name": "system.codedom",
+    "version": "11.0.0",
+    "file": "lib/net462/System.CodeDom.dll",
+    "sha256": "3aa72bef6e63afc3b4bf9bd8270813cb9de68386898ecbafb04ff8adeb985e01"
+  },
+  {
+    "name": "system.memory",
+    "version": "4.6.3",
+    "file": "lib/net462/System.Memory.dll",
+    "sha256": "26078aeb758c9ae985e8bf851f973026061da6a5eb4837204d0c2d2204c72955"
+  },
+  {
+    "name": "system.numerics.vectors",
+    "version": "4.6.1",
+    "file": "lib/net462/System.Numerics.Vectors.dll",
+    "sha256": "2bc500a86dcb02f2032d6d877f9e2d6e9e4a79080e57239b4198679d4031f2c7"
+  },
+  {
+    "name": "system.runtime.compilerservices.unsafe",
+    "version": "6.1.2",
+    "file": "lib/net462/System.Runtime.CompilerServices.Unsafe.dll",
+    "sha256": "5f6a7f53af3465f92beb6da873ebe0e496206c313313b98badee4355a6b25937"
+  },
+  {
+    "name": "system.security.accesscontrol",
+    "version": "6.0.0",
+    "file": "lib/net461/System.Security.AccessControl.dll",
+    "sha256": "a8ec961016cdaf7123c92f9eb451bcff331bb8f8c0f8ef9d8bbd7b24ff42c728"
+  },
+  {
+    "name": "system.security.principal.windows",
+    "version": "5.0.0",
+    "file": "lib/net461/System.Security.Principal.Windows.dll",
+    "sha256": "081390c25f6f78592b28ada853c24514488a221fe9f9a24efaaf5373643ff3d6"
+  },
+  {
+    "name": "system.threading.accesscontrol",
+    "version": "11.0.0",
+    "file": "lib/net462/System.Threading.AccessControl.dll",
+    "sha256": "c5242395f0b7e528840e94538d5872bb94565e6baa6c4bef11edef4e0b219aea"
+  }
+]

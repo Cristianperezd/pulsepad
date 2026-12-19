@@ -113,6 +113,26 @@ test("returns every metric key with expected values and units", async () => {
   assert.equal(m3.up, 1000);
 });
 
+test("native readings suppress duplicate probes and allow field-level fallback", async () => {
+  const si = fakeSi();
+  const full = await createSampler({
+    si,
+    native: () => ({ gpu: 0, cpuTemp: 50, gpuTemp: 39 }),
+  }).sample();
+  assert.equal(full.gpu, 0);
+  assert.equal(full.cpuTemp, 50);
+  assert.equal(full.gpuTemp, 39);
+  assert.equal(si.calls.gpu, 0);
+  assert.equal(si.calls.temp, 0);
+  const partial = await createSampler({
+    si,
+    native: () => ({ gpu: null, cpuTemp: null, gpuTemp: 38 }),
+  }).sample();
+  assert.equal(partial.gpu, 42);
+  assert.equal(partial.cpuTemp, 61.3);
+  assert.equal(partial.gpuTemp, 38);
+});
+
 test("caches slow metrics by interval and never overlaps refreshes", async () => {
   const c = clock();
   const si = fakeSi();

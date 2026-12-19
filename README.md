@@ -1,6 +1,6 @@
 # Pulsepad
 
-Turn a spare phone into a live PC monitor and a row of touch controls. Run one Node.js process on your computer and scan a QR code. The phone only needs a browser.
+Turn a spare phone into a live PC monitor and a row of touch controls. Start Pulsepad on your computer and scan a QR code. The phone only needs a browser.
 
 ![Pulsepad showing CPU, GPU, memory, network traffic and three Windows actions](docs/live.gif)
 
@@ -25,21 +25,30 @@ For a **PC-only preview**, run `npm start` instead and choose **Open on this PC*
 
 Windows 11 is the primary target. The initial phone target is an OPPO CPH2065 running Android 12. The layout has been tested in desktop Chromium at phone sizes. Physical device testing is pending. Linux and macOS have experimental support with three URL buttons by default.
 
+## Windows temperatures
+
+On Windows x64, `npm ci` downloads pinned libraries from NuGet, verifies each SHA-256 digest and builds the sensor reader with the .NET Framework compiler included with Windows 11. No separate monitoring app, .NET SDK or sensor web server is required.
+
+For CPU package temperature on systems that need low-level access, start Pulsepad from a **regular** terminal with this command instead of `npm run lan`.
+
+```sh
+npm run lan -- --sensors
+```
+
+Approve the Windows prompt for **Pulsepad.Sensors.exe** only if you trust this checkout and its dependencies. The locally built reader is unsigned. It uses [LibreHardwareMonitorLib](https://www.nuget.org/packages/LibreHardwareMonitorLib/0.9.7-pre795) (a pinned prerelease) and the [HAWK driver](https://github.com/Blacktempel/BlackSharp.Driver) to read hardware. Windows registers the driver as an on-demand service. Only the sensor writer runs elevated. It sends readings over a one-way pipe and stays active until the server exits. The server and all desktop actions keep your normal permissions.
+
+Declining the prompt leaves standard metrics available. Coverage depends on hardware and Windows policy. Never disable Windows security features to enable a sensor. The default mode runs without a UAC prompt and stops the helper when the last client disconnects.
+
+If setup was skipped or failed, stop Pulsepad and run `npm run sensors:setup`. Set `PULSEPAD_NATIVE=0` to disable the reader at runtime. Other platforms use systeminformation.
+
 ## What the numbers mean
 
 - CPU and memory update about once per second while a client is connected. Memory shows used and total GiB.
 - Network shows combined receive speed across interfaces, with upload underneath. The chart follows downloads. Virtual adapters can cause double counting.
-- GPU load and temperature refresh about every two seconds, CPU temperature every five. A dash means the reading is unavailable or warming up.
+- The Windows reader refreshes CPU temperature, GPU temperature and GPU load about every two seconds. The fallback checks CPU temperature every five seconds. A dash means the reading is unavailable or warming up.
 - Disk shows space used on the system volume, refreshed every 30 seconds. Each graph keeps up to 60 samples in the browser.
 
-On Windows, if CPU temperature or GPU readings are missing, you can optionally enable the web server in LibreHardwareMonitor. Keep that server accessible only from the PC. Verify that `http://127.0.0.1:8085/data.json` returns sensors in Celsius, then launch from PowerShell.
-
-```powershell
-$env:PULSEPAD_LHM = "1"
-npm run lan
-```
-
-Set `PULSEPAD_LHM_PORT` for another local port. If the hardware monitor stops responding, Pulsepad falls back to systeminformation.
+Existing LibreHardwareMonitor users can still opt into the loopback HTTP fallback with `PULSEPAD_LHM=1` and `PULSEPAD_LHM_PORT` (default 8085). Native readings take priority. Missing fields fall back individually.
 
 ## Customize the buttons
 

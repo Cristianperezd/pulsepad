@@ -5,7 +5,10 @@ import { readFileSync } from "node:fs";
 import { WebSocketServer, WebSocket } from "ws";
 import QR from "qrcode";
 import { loadActions, execute } from "./actions.js";
-import { sample } from "./metrics.js";
+import { createSampler } from "./metrics.js";
+import { windowsReader } from "./windows.js";
+const reader = windowsReader(process.argv.includes("--sensors"));
+const sampler = createSampler({ native: reader.read });
 const actions = loadActions();
 const token = randomBytes(32).toString("base64url");
 const port = Number(process.env.PORT || 8787);
@@ -101,6 +104,7 @@ function bind(ip: string) {
       ws.on("close", () => {
         clearTimeout(timer);
         active.delete(ws);
+        if (!active.size) reader.idle();
       });
       ws.on("message", (data, binary) => {
         if (binary) return ws.close(1003);
@@ -145,20 +149,21 @@ function bind(ip: string) {
       });
     });
   });
-  server.listen(port, ip, () =>
+  server.listen(port, ip, () => {
+    if (loop) reader.begin();
     console.log(
       loop
         ? "Pair locally at http://" + host + "/pair"
         : "Listening on " + host,
-    ),
-  );
+    );
+  });
 }
 bind(local);
 if (adapter) bind(adapter.address);
 async function tick() {
   if (active.size) {
     try {
-      latest = await sample();
+      latest = await sampler.sample();
       for (const ws of active)
         if (ws.readyState === 1 && ws.bufferedAmount < 4096)
           ws.send(JSON.stringify({ metrics: latest }));
