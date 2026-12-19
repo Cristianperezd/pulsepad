@@ -489,11 +489,3 @@ export function createSampler(opts: SamplerOptions = {}): Sampler {
     },
   };
 }
-
-let defaultSampler: Sampler | null = null;
-
-/** Sample current system metrics using a shared, lazily created sampler. */
-export async function sample(): Promise<Metrics> {
-  defaultSampler ??= createSampler();
-  return defaultSampler.sample();
-}

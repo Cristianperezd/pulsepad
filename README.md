@@ -4,7 +4,7 @@ Turn a spare phone into a live PC monitor and a row of touch controls. Start Pul
 
 ![Pulsepad showing CPU, GPU, memory, network traffic and three Windows actions](docs/live.gif)
 
-[Landscape screenshot](docs/landscape.png) · [Portrait screenshot](docs/portrait.png) · [MIT license](LICENSE)
+[Landscape screenshot](docs/landscape.png) · [Portrait screenshot](docs/portrait.png) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Two-minute setup
 
@@ -19,11 +19,25 @@ npm run lan
 
 1. On the **PC**, open [the pairing page](http://127.0.0.1:8787/pair).
 2. Connect your phone to the same network and scan the QR code. Keep the terminal running.
-3. Tap the top-right button for fullscreen. Rotate the phone to switch layouts. Set the screen timeout on the phone or use a kiosk browser to keep it awake.
+3. Rotate the phone to switch layouts and tap the top-right button for fullscreen. For a permanent desk display, [keep Android awake while charging](#keep-android-awake-while-charging).
 
 For a **PC-only preview**, run `npm start` instead and choose **Open on this PC** on the pairing page. Stop either server with Ctrl+C. Every restart generates a fresh token, so scan again.
 
 Windows 11 is the primary target. The initial phone target is an OPPO CPH2065 running Android 12. The layout has been tested in desktop Chromium at phone sizes. Physical device testing is pending. Linux and macOS have experimental support with three URL buttons by default.
+
+## Keep Android awake while charging
+
+On an OPPO running ColorOS 12.1, try these steps. Menu labels vary by language and firmware.
+
+1. Open **Settings → About device → Version**. Tap **Build number** (sometimes **Version number**) seven times and enter the phone PIN if prompted.
+2. Open **Settings → System settings → Developer options**. Enable **Stay awake** or **Keep screen on while charging**. Leave USB debugging and OEM unlocking off.
+3. Connect power, open Pulsepad in a regular browser tab and tap fullscreen. Wait longer than the normal screen timeout to check the setting. Unplugging restores normal timeout behavior.
+
+This setting affects every app while charging. Use a dedicated phone, keep the screen lock enabled and lock it manually when unattended. For a desk setup, start with low brightness, landscape orientation and Do Not Disturb. Keep the device ventilated and use a charging limit if your firmware offers one.
+
+Fullscreen alone does not prevent sleep. The browser's Screen Wake Lock API requires a secure context, which the default HTTP LAN address does not provide. No kiosk app is needed for the charging setting.
+
+[OPPO developer options](https://support.oppo.com/en/answer/?aid=neu7554) · [Android Stay awake](https://developer.android.com/studio/debug/dev-options) · [Browser wake locks](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API)
 
 ## Windows temperatures
 
